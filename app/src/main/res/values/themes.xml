@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.ThraithaGranthalayam" parent="android:Theme.Material.NoActionBar" />
+</resources>

@@ -1,0 +1,27 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+*.jks
+*.keystore
+keystore.properties
+*.apk
+*.aab
+.env
+
+# Backend / Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+backend/.env
+backend/sarvam_sample.wav
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
