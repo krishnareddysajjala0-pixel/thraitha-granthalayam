@@ -10,6 +10,10 @@ Standalone Android App, Web App (Cloudflare Workers), and Python FastAPI backend
 - **Reader & Audio**: Book reading time estimates, draggable time seek slider, Daily Wisdom, bookmarks, continue reading, 8 topic cards, sleep timer, Tanpura drone (Web), share button, Dark & Bright themes
 - **Standalone Android App**: `com.thraitha.granthalu` (installs independently side-by-side with Moksha Music)
 
+## Deploy Web App on Vercel
+1. Import this GitHub repository into [Vercel](https://vercel.com/new) (no build command or extra settings needed — `vercel.json` serves `web/` and `api/*.js` automatically).
+2. *(Optional)* Add `SARVAM_API_KEY` and/or `GEMINI_API_KEY` in Vercel **Settings → Environment Variables** to enable server-side AI Q&A, voice playback, and voice search without exposing keys in the browser.
+
 ## Run Local Web + Backend Server
 ```bat
 start_server.bat
