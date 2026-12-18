@@ -13,7 +13,7 @@
     readerToc: [],
     highlightedChunk: null,
     fontSizePx: parseInt(localStorage.getItem("thraitha_font_size_px") || "18", 10) || 18,
-    fontFamily: localStorage.getItem("thraitha_font_family") || "mallanna",
+    fontFamily: localStorage.getItem("thraitha_font_family_v2") || "mallanna",
     libraryMode: "all",
     chatHistory: [],
     lastSearchTerms: [],
@@ -603,7 +603,7 @@
       if (sel) sel.value = id;
       const preview = $("font-preview-sample");
       if (preview) preview.style.fontFamily = entry.css;
-      localStorage.setItem("thraitha_font_family", id);
+      localStorage.setItem("thraitha_font_family_v2", id);
     }
 
     // Unlock single persistent <audio> element inside synchronous tap handler (required on iOS Safari)
