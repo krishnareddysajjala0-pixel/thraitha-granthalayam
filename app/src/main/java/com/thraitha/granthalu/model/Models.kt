@@ -94,12 +94,3 @@ data class LastReadEntry(
     val chunkIndex: Int,
     val totalChunks: Int
 )
-
-data class DailyWisdom(
-    val date: String,
-    val bookId: Int,
-    val bookNumber: Int?,
-    val bookTitle: String,
-    val chunkIndex: Int,
-    val quote: String
-)

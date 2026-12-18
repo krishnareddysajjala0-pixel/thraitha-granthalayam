@@ -17,7 +17,6 @@
     libraryMode: "all",
     chatHistory: [],
     lastSearchTerms: [],
-    dailyWisdom: null,
     isAsking: false,
     isListening: false,
     // Audio playback state
@@ -148,7 +147,6 @@
         state.books = booksRes.books || [];
         renderBooksList();
         renderContinueReading();
-        loadDailyWisdom();
         handleDeepLinkIfPending();
         hideBanner();
       }
@@ -181,7 +179,6 @@
       $("status-subtitle").textContent = `${stats.booksCount} గ్రంథాలు • ${modeLabel}`;
       renderBooksList();
       renderContinueReading();
-      loadDailyWisdom();
       handleDeepLinkIfPending();
       hideBanner();
     } catch (err) {
@@ -248,40 +245,6 @@
 
     card.append(info, arrow);
     card.onclick = () => openBookById(last.bookId, last.chunkIndex || 0, false);
-    card.classList.remove("hidden");
-  }
-
-  async function loadDailyWisdom() {
-    const cached = features()?.getCachedDailyWisdom();
-    if (cached && cached.quote) {
-      state.dailyWisdom = cached;
-      renderDailyWisdom();
-      return;
-    }
-    try {
-      let item = null;
-      if (state.standaloneMode) {
-        item = await standalone()?.getDailyWisdom();
-      } else {
-        item = await apiJson("/api/daily-wisdom");
-      }
-      if (item && item.quote) {
-        state.dailyWisdom = item;
-        features()?.saveDailyWisdom(item);
-        renderDailyWisdom();
-      }
-    } catch {
-      // silent
-    }
-  }
-
-  function renderDailyWisdom() {
-    const card = $("daily-wisdom-card");
-    const d = state.dailyWisdom;
-    if (!card || !d || !d.quote) return;
-    const prefix = d.book_number != null ? `${d.book_number}) ` : "";
-    $("daily-source").textContent = `${prefix}${d.book_title}`;
-    $("daily-quote").textContent = d.quote;
     card.classList.remove("hidden");
   }
 
@@ -1620,22 +1583,6 @@
         $("lib-filter-bookmarks").classList.add("active");
         $("lib-filter-all").classList.remove("active");
         renderBooksList();
-      });
-
-      // Daily Wisdom Actions
-      $("daily-listen-btn")?.addEventListener("click", () => {
-        if (state.dailyWisdom?.quote) speakReply(state.dailyWisdom.quote);
-      });
-      $("daily-read-btn")?.addEventListener("click", () => {
-        if (state.dailyWisdom?.book_id != null) {
-          openBookById(state.dailyWisdom.book_id, state.dailyWisdom.chunk_index || 0, false);
-        }
-      });
-      $("daily-share-btn")?.addEventListener("click", async () => {
-        if (!state.dailyWisdom?.quote) return;
-        const txt = `✨ నేటి జ్ఞాన వాక్యం (${state.dailyWisdom.book_title}):\n\n"${state.dailyWisdom.quote}"`;
-        const r = await features()?.shareText({ title: "నేటి జ్ఞాన వాక్యం", text: txt });
-        if (r === "copied") showBanner("జ్ఞాన వాక్యం కాపీ అయింది!");
       });
 
       // Topic Cards

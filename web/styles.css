@@ -370,7 +370,6 @@ html, body {
 
 /* Chat Panel */
 .chunk-body,
-.daily-quote,
 .ref-excerpt,
 .msg-wrap .bubble {
   font-family: var(--telugu-font);
@@ -529,55 +528,6 @@ body.light .hl-term {
 }
 
 .bm-actions {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-/* Daily Wisdom Card */
-.daily-card {
-  margin: 8px 12px 2px;
-  padding: 11px 13px;
-  border-radius: 14px;
-  border: 1px solid rgba(245, 183, 76, 0.4);
-  background: radial-gradient(circle at 8% 20%, rgba(245, 183, 76, 0.16), var(--surface-2));
-  flex-shrink: 0;
-}
-
-.daily-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 5px;
-}
-
-.daily-badge {
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--gold);
-}
-
-.daily-source {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.daily-quote {
-  margin: 0 0 8px;
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--text);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.daily-actions {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
@@ -1656,12 +1606,6 @@ body.light .resume-card {
   background: linear-gradient(135deg, #e0f5f2 0%, #fff4d6 100%);
   border-color: rgba(13, 122, 110, 0.35);
   box-shadow: 0 4px 12px rgba(13, 122, 110, 0.08);
-}
-
-body.light .daily-card {
-  background: linear-gradient(135deg, #fff6df 0%, #f1ebfc 100%);
-  border-color: rgba(183, 110, 4, 0.3);
-  box-shadow: 0 5px 16px rgba(183, 110, 4, 0.09);
 }
 
 body.light .topic-pill {

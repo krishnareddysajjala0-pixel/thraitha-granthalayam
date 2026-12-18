@@ -19,7 +19,6 @@ import com.thraitha.granthalu.model.BookReference
 import com.thraitha.granthalu.model.BookSummary
 import com.thraitha.granthalu.model.BookmarkEntry
 import com.thraitha.granthalu.model.ChatMessage
-import com.thraitha.granthalu.model.DailyWisdom
 import com.thraitha.granthalu.model.HealthInfo
 import com.thraitha.granthalu.model.LastReadEntry
 import com.thraitha.granthalu.model.PlaybackState
@@ -37,7 +36,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
-import java.time.LocalDate
 
 enum class AppTab {
     ASK,
@@ -96,9 +94,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _lastRead = MutableStateFlow<LastReadEntry?>(loadLastReadFromPrefs())
     val lastRead: StateFlow<LastReadEntry?> = _lastRead.asStateFlow()
-
-    private val _dailyWisdom = MutableStateFlow<DailyWisdom?>(null)
-    val dailyWisdom: StateFlow<DailyWisdom?> = _dailyWisdom.asStateFlow()
 
     private val _sleepRemainingSec = MutableStateFlow(0)
     val sleepRemainingSec: StateFlow<Int> = _sleepRemainingSec.asStateFlow()
@@ -268,39 +263,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _health.value = h
                 _books.value = list
                 _bannerMessage.value = null
-                loadDailyWisdomIfNeeded(list)
             } catch (e: Exception) {
                 _bannerMessage.value = "లోడ్ చేయడంలో సమస్య: ${e.message}"
             }
-        }
-    }
-
-    private fun loadDailyWisdomIfNeeded(list: List<BookSummary>) {
-        if (_dailyWisdom.value != null || list.isEmpty()) return
-        viewModelScope.launch {
-            val item = withContext(Dispatchers.IO) {
-                runCatching {
-                    val today = LocalDate.now()
-                    val seed = today.year * 10000 + today.monthValue * 100 + today.dayOfMonth
-                    val book = list[seed % list.size]
-                    val targetIdx = if (book.totalChunks > 2) ((seed / 7) % (book.totalChunks - 1)) else 0
-                    val (_, chList) = if (_runMode.value == "standalone") {
-                        localDb.fetchBookChunks(book.id, offset = targetIdx, limit = 1)
-                    } else {
-                        api.fetchBookChunks(book.id, offset = targetIdx, limit = 1)
-                    }
-                    val ch = chList.firstOrNull() ?: return@runCatching null
-                    DailyWisdom(
-                        date = today.toString(),
-                        bookId = book.id,
-                        bookNumber = book.bookNumber,
-                        bookTitle = book.titleTe,
-                        chunkIndex = ch.chunkIndex,
-                        quote = GeminiDirectClient.makeExcerpt(ch.content, 240)
-                    )
-                }.getOrNull()
-            }
-            if (item != null) _dailyWisdom.value = item
         }
     }
 
@@ -637,11 +602,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         openBookAndPlay(book.id, startChunk, autoPlay)
     }
 
-    fun openDailyWisdomAndPlay() {
-        val w = _dailyWisdom.value ?: return
-        openBookAndPlay(w.bookId, w.chunkIndex, autoPlay = true)
-    }
-
     fun openBookById(bookId: Int, targetChunk: Int = 0, autoPlay: Boolean = false) {
         openBookAndPlay(bookId, targetChunk, autoPlay)
     }
@@ -651,22 +611,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             getApplication(),
             ReadAloudService.ACTION_SEEK_CHUNK,
             targetChunk = targetChunk
-        )
-    }
-
-    fun speakPlainText(text: String, title: String = "నేటి జ్ఞాన వాక్యం") {
-        if (text.isBlank()) return
-        onAudioWillPlay?.invoke()
-        ReadAloudService.speakReply(
-            context = getApplication(),
-            runMode = _runMode.value,
-            apiKey = _geminiApiKey.value,
-            baseUrl = _baseUrl.value,
-            text = text,
-            title = title,
-            voiceEngine = _voiceEngine.value,
-            voiceName = activeVoiceId(),
-            sarvamKey = _sarvamApiKey.value
         )
     }
 

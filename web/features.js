@@ -1,7 +1,6 @@
 (() => {
   const BOOKMARKS_KEY = "thraitha_bookmarks_v1";
   const LAST_READ_KEY = "thraitha_last_read_v1";
-  const DAILY_WISDOM_KEY = "thraitha_daily_wisdom_v1";
   const AUDIO_DB_NAME = "thraitha_tts_cache_v1";
   const AUDIO_STORE = "clips";
   const MAX_AUDIO_CLIPS = 60;
@@ -82,25 +81,6 @@
     try {
       const parsed = JSON.parse(localStorage.getItem(LAST_READ_KEY) || "null");
       return parsed && parsed.bookId ? parsed : null;
-    } catch {
-      return null;
-    }
-  }
-
-  // --- Daily Wisdom Caching ---
-  function saveDailyWisdom(item) {
-    try {
-      localStorage.setItem(DAILY_WISDOM_KEY, JSON.stringify(item));
-    } catch {
-      // ignore
-    }
-  }
-
-  function getCachedDailyWisdom() {
-    try {
-      const today = new Date().toISOString().slice(0, 10);
-      const parsed = JSON.parse(localStorage.getItem(DAILY_WISDOM_KEY) || "null");
-      return parsed && parsed.date === today ? parsed : null;
     } catch {
       return null;
     }
@@ -390,8 +370,6 @@
     updateBookmarkNote,
     saveLastRead,
     getLastRead,
-    saveDailyWisdom,
-    getCachedDailyWisdom,
     getCachedAudioBlob,
     putCachedAudioBlob,
     startSleepTimer,

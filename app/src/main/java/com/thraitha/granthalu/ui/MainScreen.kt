@@ -539,7 +539,6 @@ private fun AskTab(
     val isAsking by vm.isAsking.collectAsState()
     val isListening by vm.isListening.collectAsState()
     val autoSpeak by vm.autoSpeak.collectAsState()
-    val wisdom by vm.dailyWisdom.collectAsState()
     val listState = rememberLazyListState()
 
     LaunchedEffect(messages.size) {
@@ -603,55 +602,6 @@ private fun AskTab(
             contentPadding = PaddingValues(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            if (wisdom != null) {
-                item {
-                    val w = wisdom!!
-                    Surface(
-                        shape = RoundedCornerShape(14.dp),
-                        color = accents.goldSoft,
-                        border = BorderStroke(1.dp, accents.gold.copy(alpha = 0.38f)),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text("✨ నేటి జ్ఞాన వాక్యం", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.ExtraBold, color = accents.gold)
-                                Text(w.bookTitle, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
-                            Text(w.quote, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface, lineHeight = 20.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Surface(
-                                    shape = RoundedCornerShape(999.dp),
-                                    color = accents.green,
-                                    modifier = Modifier.clickable { vm.speakPlainText(w.quote, "నేటి జ్ఞాన వాక్యం") }
-                                ) {
-                                    Text("▶ వినండి", color = MaterialTheme.colorScheme.onPrimary, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
-                                }
-                                Surface(
-                                    shape = RoundedCornerShape(999.dp),
-                                    color = MaterialTheme.colorScheme.surface,
-                                    border = BorderStroke(1.dp, accents.border),
-                                    modifier = Modifier.clickable { vm.openBookById(w.bookId, w.chunkIndex, false) }
-                                ) {
-                                    Text("📖 చదవండి", color = MaterialTheme.colorScheme.onSurface, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
-                                }
-                                Surface(
-                                    shape = RoundedCornerShape(999.dp),
-                                    color = MaterialTheme.colorScheme.surface,
-                                    border = BorderStroke(1.dp, accents.border),
-                                    modifier = Modifier.clickable { vm.shareText("నేటి జ్ఞాన వాక్యం", "✨ ${w.bookTitle}:\n\n\"${w.quote}\"") }
-                                ) {
-                                    Text("📤 షేర్", color = MaterialTheme.colorScheme.onSurface, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
             item {
                 Row(
                     modifier = Modifier

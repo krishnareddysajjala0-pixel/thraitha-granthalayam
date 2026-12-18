@@ -572,30 +572,6 @@
     "దీని", "దాని", "అది", "ఇది", "example", "simple", "more", "explain", "detail"
   ];
 
-  async function getDailyWisdom() {
-    await ensureReady();
-    const candidates = store.flatChunks.filter((e) => {
-      const len = (e.chunk.content || "").length;
-      return len >= 180 && len <= 900;
-    });
-    const pool = candidates.length ? candidates : store.flatChunks;
-    if (!pool.length) return null;
-    const now = new Date();
-    const iso = now.toISOString().slice(0, 10);
-    const seed = parseInt(iso.replace(/-/g, ""), 10) || 20260101;
-    const picked = pool[seed % pool.length];
-    return {
-      date: iso,
-      book_id: picked.book.id,
-      book_number: picked.book.book_number,
-      book_title: picked.book.title_te,
-      chunk_index: picked.chunk.chunk_index,
-      heading: picked.chunk.heading,
-      page_label: picked.chunk.page_label,
-      quote: makeExcerpt(picked.chunk.content, 260),
-    };
-  }
-
   function parseJsonLoose(raw) {
     let cleaned = String(raw || "").trim();
     if (cleaned.startsWith("```")) {
@@ -1076,7 +1052,6 @@
     listBooks,
     getBook,
     getBookChunks,
-    getDailyWisdom,
     cleanTerms,
     askQuestion,
     synthesizeSpeech,
