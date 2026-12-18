@@ -11,6 +11,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -62,9 +63,10 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
+            val fontId by viewModel.readerFontId.collectAsState()
             SideEffect {
-                val bg = if (isDarkTheme) AndroidColor.parseColor("#121212") else AndroidColor.parseColor("#F2F7F4")
-                val top = if (isDarkTheme) AndroidColor.parseColor("#1D1D22") else AndroidColor.parseColor("#FFF8EC")
+                val bg = if (isDarkTheme) AndroidColor.parseColor("#0C0F22") else AndroidColor.parseColor("#F6F1EA")
+                val top = if (isDarkTheme) AndroidColor.parseColor("#1E1944") else AndroidColor.parseColor("#FFF8EA")
                 @Suppress("DEPRECATION")
                 window.statusBarColor = top
                 @Suppress("DEPRECATION")
@@ -74,7 +76,7 @@ class MainActivity : ComponentActivity() {
                 ctrl.isAppearanceLightNavigationBars = !isDarkTheme
             }
 
-            ThraithaTheme(darkTheme = isDarkTheme) {
+            ThraithaTheme(darkTheme = isDarkTheme, fontId = fontId) {
                 MainScreen(
                     vm = viewModel,
                     isDarkTheme = isDarkTheme,

@@ -170,10 +170,12 @@ fun MainScreen(
     val voiceEngine by vm.voiceEngine.collectAsState()
     val geminiVoice by vm.geminiVoice.collectAsState()
     val sarvamVoice by vm.sarvamVoice.collectAsState()
+    val readerFontId by vm.readerFontId.collectAsState()
     val sleepSec by vm.sleepRemainingSec.collectAsState()
 
     var showSettings by remember { mutableStateOf(false) }
     var showSleepDialog by remember { mutableStateOf(false) }
+    var showFontDialog by remember { mutableStateOf(false) }
 
     Box(
         modifier = Modifier
@@ -372,7 +374,7 @@ fun MainScreen(
                         vm = vm,
                         onUploadClick = onPickUploadFile
                     )
-                    AppTab.READER -> ReaderTab(vm = vm)
+                    AppTab.READER -> ReaderTab(vm = vm, onOpenFontPicker = { showFontDialog = true })
                 }
             }
         }
@@ -388,6 +390,8 @@ fun MainScreen(
             currentVoiceEngine = voiceEngine,
             currentGeminiVoice = geminiVoice,
             currentSarvamVoice = sarvamVoice,
+            currentFontId = readerFontId,
+            onOpenFontPicker = { showFontDialog = true },
             appPackageName = vm.appPackageName,
             appSha1 = vm.appSha1Display,
             onDismiss = { showSettings = false },
@@ -395,6 +399,14 @@ fun MainScreen(
                 vm.saveSettings(mode, key, url, engine, voice, sKey, sVoice, aiProv)
                 showSettings = false
             }
+        )
+    }
+
+    if (showFontDialog) {
+        FontPickerDialog(
+            currentFontId = readerFontId,
+            onSelectFont = { id -> vm.setReaderFont(id) },
+            onDismiss = { showFontDialog = false }
         )
     }
 
@@ -1219,7 +1231,7 @@ private fun BookCard(
 }
 
 @Composable
-private fun ReaderTab(vm: MainViewModel) {
+private fun ReaderTab(vm: MainViewModel, onOpenFontPicker: () -> Unit) {
     val accents = LocalGranthaluAccents.current
     val activeBook by vm.activeBook.collectAsState()
     val chunks by vm.readerChunks.collectAsState()
@@ -1245,7 +1257,7 @@ private fun ReaderTab(vm: MainViewModel) {
                 Button(
                     onClick = { vm.selectTab(AppTab.LIBRARY) },
                     shape = RoundedCornerShape(999.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = accents.green, contentColor = Color.Black)
+                    colors = ButtonDefaults.buttonColors(containerColor = accents.green, contentColor = MaterialTheme.colorScheme.onPrimary)
                 ) {
                     Text("గ్రంథాలయం తెరువు", fontWeight = FontWeight.Bold)
                 }
@@ -1296,6 +1308,7 @@ private fun ReaderTab(vm: MainViewModel) {
                         )
                     }
 
+                    SmallToolPill(text = "అ", onClick = onOpenFontPicker)
                     SmallToolPill(text = "A-", onClick = { vm.adjustFontSize(-2) })
                     SmallToolPill(text = "A+", onClick = { vm.adjustFontSize(2) })
                     if (toc.isNotEmpty()) {
@@ -1866,6 +1879,8 @@ private fun ServerSettingsDialog(
     currentVoiceEngine: String,
     currentGeminiVoice: String,
     currentSarvamVoice: String,
+    currentFontId: String,
+    onOpenFontPicker: () -> Unit,
     appPackageName: String,
     appSha1: String,
     onDismiss: () -> Unit,
@@ -1960,6 +1975,48 @@ private fun ServerSettingsDialog(
                     placeholder = { Text("AIza... లేదా AQ....") },
                     modifier = Modifier.fillMaxWidth()
                 )
+
+                Text(
+                    "తెలుగు ఫాంట్ శైలి (9 ఆఫ్‌లైన్ ఫాంట్లు):",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = accents.gold
+                )
+                val activeFont = TELUGU_FONT_OPTIONS.firstOrNull { it.id == currentFontId } ?: TELUGU_FONT_OPTIONS.first()
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    border = BorderStroke(1.dp, accents.gold.copy(alpha = 0.45f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onOpenFontPicker() }
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = activeFont.labelTe,
+                                fontFamily = resolveTeluguFontFamily(activeFont.id),
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = "${activeFont.subtitleTe} • మార్చడానికి నొక్కండి",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = accents.green
+                            )
+                        }
+                        Text(
+                            text = "అ ›",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = accents.gold
+                        )
+                    }
+                }
 
                 Text(
                     "AI సమాధాన ఇంజిన్ (Q&A):",
@@ -2167,4 +2224,102 @@ private fun VoiceOptionCard(
             )
         }
     }
+}
+
+@Composable
+private fun FontPickerDialog(
+    currentFontId: String,
+    onSelectFont: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val accents = LocalGranthaluAccents.current
+    AlertDialog(
+        containerColor = MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(22.dp),
+        onDismissRequest = onDismiss,
+        title = {
+            Column {
+                Text(
+                    "అ • తెలుగు ఫాంట్ ఎంచుకోండి",
+                    fontWeight = FontWeight.ExtraBold,
+                    color = accents.gold,
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Text(
+                    "9 ఆఫ్‌లైన్ తెలుగు ఫాంట్లు • వెంటనే మారుతుంది",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        },
+        text = {
+            LazyColumn(
+                modifier = Modifier.height(380.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(TELUGU_FONT_OPTIONS, key = { it.id }) { opt ->
+                    val selected = opt.id == currentFontId
+                    val family = remember(opt.id) { resolveTeluguFontFamily(opt.id) }
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = if (selected) accents.goldSoft else MaterialTheme.colorScheme.surfaceVariant,
+                        border = BorderStroke(
+                            width = if (selected) 1.5.dp else 1.dp,
+                            color = if (selected) accents.gold else accents.border
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onSelectFont(opt.id) }
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
+                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = opt.labelTe,
+                                    fontFamily = family,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (selected) accents.gold else MaterialTheme.colorScheme.onSurface
+                                )
+                                if (selected) {
+                                    Text(
+                                        text = "✓ ఎంచుకున్నారు",
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = accents.green
+                                    )
+                                }
+                            }
+                            Text(
+                                text = opt.sampleTe,
+                                fontFamily = family,
+                                fontSize = 16.sp,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = opt.subtitleTe,
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = onDismiss,
+                shape = RoundedCornerShape(999.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = accents.gold, contentColor = MaterialTheme.colorScheme.onSecondary)
+            ) {
+                Text("సరే ✓", fontWeight = FontWeight.Bold)
+            }
+        }
+    )
 }

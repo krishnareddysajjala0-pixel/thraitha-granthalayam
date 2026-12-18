@@ -92,7 +92,7 @@ class BackendTestCase(unittest.TestCase):
     def test_web_app_served(self) -> None:
         r_html = self.client.get("/")
         self.assertEqual(r_html.status_code, 200)
-        self.assertIn("త్రైత గ్రంథాలయ AI", r_html.text)
+        self.assertIn("త్రైత గ్రంథాలయం", r_html.text)
         self.assertIn("features.js", r_html.text)
         self.assertIn("manifest.json", r_html.text)
 

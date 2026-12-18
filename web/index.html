@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#121212" />
+  <meta name="theme-color" content="#0C0F22" />
   <title>త్రైత గ్రంథాలయం</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" href="./icon-512.png" />
   <link rel="apple-touch-icon" href="./icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Noto+Serif+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Mallanna&family=Mandali&family=NTR&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Noto+Serif+Telugu:wght@400;600;700&family=Peddana&family=Ramabhadra&family=Tiro+Telugu&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -132,7 +132,7 @@
             <p id="reader-meta">చదవడానికి గ్రంథాలయం నుండి ఒక పుస్తకాన్ని ఎంచుకోండి</p>
           </div>
           <div class="reader-tools">
-            <button id="font-family-btn" type="button" class="tool-btn" title="తెలుగు ఫాంట్ శైలి (Sans / Serif)">అ</button>
+            <button id="font-family-btn" type="button" class="tool-btn font-btn" title="తెలుగు ఫాంట్ ఎంచుకోండి">అ</button>
             <button id="font-dec-btn" type="button" class="tool-btn" title="అక్షరం చిన్నది">A-</button>
             <button id="font-inc-btn" type="button" class="tool-btn" title="అక్షరం పెద్దది">A+</button>
             <button id="toc-btn" type="button" class="tool-btn hidden" title="విషయ సూచిక">సూచిక</button>
@@ -224,6 +224,20 @@
         <button id="settings-close-btn" type="button" class="icon-btn dark">✕</button>
       </div>
       <div class="modal-body">
+        <label class="field-label" for="telugu-font-select">అ • తెలుగు ఫాంట్ శైలి (9 ఫాంట్లు — వెంటనే మారుతుంది):</label>
+        <select id="telugu-font-select" class="font-select">
+          <option value="noto_serif">Noto Serif Telugu — పుస్తక శైలి (ప్రామాణిక)</option>
+          <option value="noto_sans">Noto Sans Telugu — ఆధునిక స్పష్టం</option>
+          <option value="tiro">Tiro Telugu — ప్రాచీన గ్రంథ శైలి</option>
+          <option value="mandali">Mandali — మృదువైన గుండ్రని శైలి</option>
+          <option value="mallanna">Mallanna — సన్నని సాహిత్య శైలి</option>
+          <option value="peddana">Peddana — సంప్రదాయ పండిత శైలి</option>
+          <option value="ntr">NTR — సరళమైన చిన్న శైలి</option>
+          <option value="ramabhadra">Ramabhadra — గంభీరమైన బోల్డ్ శైలి</option>
+          <option value="system">సిస్టమ్ డిఫాల్ట్ — పరికర తెలుగు ఫాంట్</option>
+        </select>
+        <p id="font-preview-sample" class="font-preview-box">శ్రీమద్భగవద్గీత • ఆత్మ జ్ఞానమే శాశ్వత శాంతి</p>
+
         <label class="field-label" for="sarvam-key-input">🇮🇳 Sarvam AI API Key (వేగవంతమైన తెలుగు AI, వాయిస్ &amp; మైక్ కోసం)</label>
         <input id="sarvam-key-input" type="password" placeholder="sk_... (మీ బ్రౌజర్‌లోనే సేవ్ అవుతుంది; లోకల్ సర్వర్‌కు ఖాళీగా ఉంచవచ్చు)" autocomplete="off" />
 

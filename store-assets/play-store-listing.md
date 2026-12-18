@@ -31,7 +31,7 @@
 • ఐచ్ఛిక AI ప్రశ్న-సమాధానాలు: సెట్టింగ్‌లలో మీ స్వంత Sarvam AI లేదా Gemini API Key ఇస్తే, 99 గ్రంథాల ఆధారంగా లోతైన తెలుగు విశ్లేషణ & వాయిస్ సమాధానాలు పొందవచ్చు.
 • బిగ్గరగా చదివే తెలుగు వాయిస్ రీడర్: పుస్తకాన్ని వినడానికి మొత్తం పఠన సమయం, టైమ్ సీక్ స్లైడర్, పఠన వేగం (0.85x–1.5x) మరియు స్లీప్ టైమర్.
 • వాయిస్ సెర్చ్: మైక్ బటన్ నొక్కి తెలుగులోనే ప్రశ్న అడగండి.
-• కళ్ళకు అనుకూలమైన రీడింగ్ మోడ్: డార్క్ మరియు బ్రైట్ (లైట్) థీమ్స్, ఫాంట్ సైజ్ మార్పు (A- / A+), విషయ సూచిక (TOC).
+• కళ్ళకు అనుకూలమైన ప్రీమియం UI & 9 తెలుగు ఫాంట్లు: రాయల్ డార్క్ మరియు స్వర్ణ ఐవరీ (లైట్) థీమ్స్, 9 ఆఫ్‌లైన్ తెలుగు ఫాంట్లు (Noto Serif Telugu, Noto Sans Telugu, Tiro Telugu, Mandali, Mallanna, Peddana, NTR, Ramabhadra, సిస్టమ్ డిఫాల్ట్), ఫాంట్ సైజ్ మార్పు (A- / A+), విషయ సూచిక (TOC).
 • ఆధ్యాత్మిక సహాయకాలు: ప్రతిరోజూ ఒక మంచి ఆధ్యాత్మిక సందేశం (డైలీ విస్డమ్), బుక్‌మార్కులు, ఆఖరిగా చదివిన చోట నుండి కొనసాగింపు మరియు WhatsApp / ఇతర యాప్‌లలో షేర్ చేసుకునే సౌకర్యం.
 
 గోప్యత & భద్రత:
@@ -63,7 +63,7 @@ Key Features:
 • Optional AI Answers: Add your own Sarvam AI or Gemini API key in Settings for grounded Telugu Q&A answers backed by exact book citations.
 • Telugu Read-Aloud Audio: Listen to any book with reading-time estimates, interactive time-seek slider, playback speed control (0.85x–1.5x), and a sleep timer.
 • Voice Search: Ask questions in Telugu using the optional microphone button.
-• Comfortable Reading: Dark and Bright themes, adjustable font sizes, table of contents navigation, Daily Wisdom cards, bookmarks, continue-reading tracking, and one-tap quote sharing.
+• Premium Themes & 9 Telugu Fonts: Royal Sapphire Dark & Lotus Ivory Light themes, 9 bundled offline Telugu fonts (Noto Serif Telugu, Noto Sans Telugu, Tiro Telugu, Mandali, Mallanna, Peddana, NTR, Ramabhadra, System Default), adjustable font sizes, TOC, Daily Wisdom, bookmarks & quote sharing.
 
 Privacy First:
 • No account or login required.

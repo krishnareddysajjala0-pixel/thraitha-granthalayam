@@ -1,15 +1,15 @@
 <te-IN>
 మొదటి విడుదల — త్రైత గ్రంథాలయం 1.0.0
 • 99 తెలుగు ఆధ్యాత్మిక గ్రంథాలు ఆఫ్‌లైన్‌లో పూర్తిగా అందుబాటులో ఉన్నాయి
-• తెలుగు, Tanglish లేదా వాయిస్ ద్వారా ప్రశ్నలకు గ్రంథ రిఫరెన్సులతో సమాధానాలు
-• సహజ తెలుగు వాయిస్ పఠనం, పఠన సమయం, సీక్ స్లైడర్ & స్లీప్ టైమర్
-• డార్క్ & బ్రైట్ థీమ్స్, బుక్‌మార్కులు, డైలీ విస్డమ్ & షేర్ సౌకర్యం
+• 9 తెలుగు ఫాంట్లు (Noto Serif, Tiro, Mandali, Mallanna, Peddana, Ramabhadra, NTR మొదలైనవి)
+• రాయల్ డార్క్ & స్వర్ణ ఐవరీ థీమ్స్, ఫాంట్ సైజ్ మార్పు & బుక్‌మార్కులు
+• తెలుగు, Tanglish లేదా వాయిస్ ప్రశ్నలకు గ్రంథ రిఫరెన్సులు & తెలుగు వాయిస్ పఠనం
 </te-IN>
 
 <en-US>
 Initial release — Thraitha Granthalayam 1.0.0
 • 99 Telugu spiritual books bundled offline (24,000+ indexed passages)
-• Ask questions in Telugu, Tanglish, or voice with exact book references
-• Natural Telugu read-aloud audio (Sarvam/Gemini/Device), reading time & seek slider
-• Dark & Bright themes, Daily Wisdom, bookmarks, topic cards & sleep timer
+• 9 selectable offline Telugu fonts with live preview
+• Royal Sapphire Dark & Lotus Ivory Light themes, bookmarks & TOC
+• Ask in Telugu/Tanglish/voice with references & natural Telugu read-aloud
 </en-US>

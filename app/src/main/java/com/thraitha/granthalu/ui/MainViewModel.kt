@@ -160,8 +160,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _isLoadingReader = MutableStateFlow(false)
     val isLoadingReader: StateFlow<Boolean> = _isLoadingReader.asStateFlow()
 
-    private val _readerFontSp = MutableStateFlow(18)
+    private val _readerFontSp = MutableStateFlow(prefs.getInt("reader_font_sp", 18).coerceIn(14, 28))
     val readerFontSp: StateFlow<Int> = _readerFontSp.asStateFlow()
+
+    private val _readerFontId = MutableStateFlow(prefs.getString("reader_font_id", "noto_serif") ?: "noto_serif")
+    val readerFontId: StateFlow<String> = _readerFontId.asStateFlow()
 
     val playbackState: StateFlow<PlaybackState> = PlaybackBus.state
 
@@ -197,7 +200,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun adjustFontSize(delta: Int) {
-        _readerFontSp.value = (_readerFontSp.value + delta).coerceIn(14, 28)
+        val next = (_readerFontSp.value + delta).coerceIn(14, 28)
+        _readerFontSp.value = next
+        prefs.edit().putInt("reader_font_sp", next).apply()
+    }
+
+    fun setReaderFont(fontId: String) {
+        _readerFontId.value = fontId
+        prefs.edit().putString("reader_font_id", fontId).apply()
     }
 
     private fun activeVoiceId(): String =

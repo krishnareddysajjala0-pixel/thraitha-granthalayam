@@ -13,7 +13,7 @@
     readerToc: [],
     highlightedChunk: null,
     fontSizePx: parseInt(localStorage.getItem("thraitha_font_size_px") || "18", 10) || 18,
-    fontFamily: localStorage.getItem("thraitha_font_family") || "sans",
+    fontFamily: localStorage.getItem("thraitha_font_family") || "noto_serif",
     libraryMode: "all",
     chatHistory: [],
     lastSearchTerms: [],
@@ -575,16 +575,35 @@
       localStorage.setItem(THEME_KEY, normalized);
     }
 
+    const TELUGU_FONTS = {
+      noto_serif: { label: "Noto Serif Telugu", css: "'Noto Serif Telugu', 'Nirmala UI', serif" },
+      noto_sans: { label: "Noto Sans Telugu", css: "'Noto Sans Telugu', 'Nirmala UI', sans-serif" },
+      tiro: { label: "Tiro Telugu", css: "'Tiro Telugu', 'Noto Serif Telugu', serif" },
+      mandali: { label: "Mandali", css: "'Mandali', 'Noto Sans Telugu', sans-serif" },
+      mallanna: { label: "Mallanna", css: "'Mallanna', 'Noto Sans Telugu', sans-serif" },
+      peddana: { label: "Peddana", css: "'Peddana', 'Noto Serif Telugu', serif" },
+      ntr: { label: "NTR", css: "'NTR', 'Noto Sans Telugu', sans-serif" },
+      ramabhadra: { label: "Ramabhadra", css: "'Ramabhadra', 'Noto Sans Telugu', sans-serif" },
+      system: { label: "System Default", css: "-apple-system, BlinkMacSystemFont, 'Nirmala UI', sans-serif" },
+    };
+    const TELUGU_FONT_IDS = Object.keys(TELUGU_FONTS);
+
     function applyFontFamily(fam) {
-      const isSerif = fam === "serif";
-      state.fontFamily = isSerif ? "serif" : "sans";
-      document.body.classList.toggle("font-serif", isSerif);
+      const legacyMap = { serif: "noto_serif", sans: "noto_sans" };
+      const id = TELUGU_FONTS[fam] ? fam : (legacyMap[fam] || "noto_serif");
+      const entry = TELUGU_FONTS[id];
+      state.fontFamily = id;
+      document.documentElement.style.setProperty("--telugu-font", entry.css);
       const btn = $("font-family-btn");
       if (btn) {
-        btn.style.fontFamily = isSerif ? "'Noto Serif Telugu', serif" : "'Noto Sans Telugu', sans-serif";
-        btn.title = isSerif ? "సాధారణ ఫాంట్ (Sans) కు మార్చు" : "గ్రంథ శైలి ఫాంట్ (Serif) కు మార్చు";
+        btn.style.fontFamily = entry.css;
+        btn.title = `ఫాంట్: ${entry.label} (మార్చడానికి నొక్కండి)`;
       }
-      localStorage.setItem("thraitha_font_family", state.fontFamily);
+      const sel = $("telugu-font-select");
+      if (sel) sel.value = id;
+      const preview = $("font-preview-sample");
+      if (preview) preview.style.fontFamily = entry.css;
+      localStorage.setItem("thraitha_font_family", id);
     }
 
     // Unlock single persistent <audio> element inside synchronous tap handler (required on iOS Safari)
@@ -1626,7 +1645,13 @@
 
       // Reader Font Family toggle
       $("font-family-btn")?.addEventListener("click", () => {
-        applyFontFamily(state.fontFamily === "serif" ? "sans" : "serif");
+        const idx = TELUGU_FONT_IDS.indexOf(state.fontFamily);
+        const next = TELUGU_FONT_IDS[(idx + 1) % TELUGU_FONT_IDS.length];
+        applyFontFamily(next);
+        showBanner(`తెలుగు ఫాంట్: ${TELUGU_FONTS[next].label}`);
+      });
+      $("telugu-font-select")?.addEventListener("change", (e) => {
+        applyFontFamily(e.target.value);
       });
 
       // Tanpura ambient drone & Sleep Timer
@@ -1815,6 +1840,8 @@
       });
     });
     $("open-settings-btn").addEventListener("click", () => {
+      if ($("telugu-font-select")) $("telugu-font-select").value = state.fontFamily;
+      if ($("font-preview-sample")) $("font-preview-sample").style.fontFamily = TELUGU_FONTS[state.fontFamily]?.css || "";
       $("gemini-key-input").value = state.geminiKey;
       $("sarvam-key-input").value = state.sarvamKey;
       $("ai-provider-select").value = state.aiProvider;
@@ -1827,6 +1854,7 @@
     });
     $("settings-close-btn").addEventListener("click", () => $("settings-modal").classList.add("hidden"));
     $("settings-save-btn").addEventListener("click", () => {
+      if ($("telugu-font-select")) applyFontFamily($("telugu-font-select").value);
       state.geminiKey = $("gemini-key-input").value.trim();
       localStorage.setItem("thraitha_gemini_api_key", state.geminiKey);
       state.sarvamKey = $("sarvam-key-input").value.trim();
