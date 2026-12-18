@@ -13,7 +13,7 @@
     readerToc: [],
     highlightedChunk: null,
     fontSizePx: parseInt(localStorage.getItem("thraitha_font_size_px") || "18", 10) || 18,
-    fontFamily: localStorage.getItem("thraitha_font_family") || "noto_serif",
+    fontFamily: localStorage.getItem("thraitha_font_family") || "mallanna",
     libraryMode: "all",
     chatHistory: [],
     lastSearchTerms: [],
@@ -576,11 +576,11 @@
     }
 
     const TELUGU_FONTS = {
+      mallanna: { label: "Mallanna", css: "'Mallanna', 'Noto Sans Telugu', sans-serif" },
       noto_serif: { label: "Noto Serif Telugu", css: "'Noto Serif Telugu', 'Nirmala UI', serif" },
       noto_sans: { label: "Noto Sans Telugu", css: "'Noto Sans Telugu', 'Nirmala UI', sans-serif" },
       tiro: { label: "Tiro Telugu", css: "'Tiro Telugu', 'Noto Serif Telugu', serif" },
       mandali: { label: "Mandali", css: "'Mandali', 'Noto Sans Telugu', sans-serif" },
-      mallanna: { label: "Mallanna", css: "'Mallanna', 'Noto Sans Telugu', sans-serif" },
       peddana: { label: "Peddana", css: "'Peddana', 'Noto Serif Telugu', serif" },
       ntr: { label: "NTR", css: "'NTR', 'Noto Sans Telugu', sans-serif" },
       ramabhadra: { label: "Ramabhadra", css: "'Ramabhadra', 'Noto Sans Telugu', sans-serif" },
@@ -590,7 +590,7 @@
 
     function applyFontFamily(fam) {
       const legacyMap = { serif: "noto_serif", sans: "noto_sans" };
-      const id = TELUGU_FONTS[fam] ? fam : (legacyMap[fam] || "noto_serif");
+      const id = TELUGU_FONTS[fam] ? fam : (legacyMap[fam] || "mallanna");
       const entry = TELUGU_FONTS[id];
       state.fontFamily = id;
       document.documentElement.style.setProperty("--telugu-font", entry.css);

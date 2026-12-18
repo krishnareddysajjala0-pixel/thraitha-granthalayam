@@ -114,7 +114,7 @@ private val LotusLightScheme = lightColorScheme(
 @Composable
 fun ThraithaTheme(
     darkTheme: Boolean = true,
-    fontId: String = "noto_serif",
+    fontId: String = "mallanna",
     content: @Composable () -> Unit
 ) {
     val accents = if (darkTheme) DarkAccents else LightAccents

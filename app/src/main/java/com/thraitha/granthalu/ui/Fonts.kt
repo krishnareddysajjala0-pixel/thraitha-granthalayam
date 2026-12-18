@@ -15,11 +15,11 @@ data class TeluguFontOption(
 )
 
 val TELUGU_FONT_OPTIONS = listOf(
-    TeluguFontOption("noto_serif", "Noto Serif Telugu", "పుస్తక శైలి (ప్రామాణిక)"),
+    TeluguFontOption("mallanna", "Mallanna", "సన్నని సాహిత్య శైలి (డిఫాల్ట్)"),
+    TeluguFontOption("noto_serif", "Noto Serif Telugu", "పుస్తక శైలి"),
     TeluguFontOption("noto_sans", "Noto Sans Telugu", "ఆధునిక స్పష్టం"),
     TeluguFontOption("tiro", "Tiro Telugu", "ప్రాచీన గ్రంథ శైలి"),
     TeluguFontOption("mandali", "Mandali", "మృదువైన గుండ్రని శైలి"),
-    TeluguFontOption("mallanna", "Mallanna", "సన్నని సాహిత్య శైలి"),
     TeluguFontOption("peddana", "Peddana", "సంప్రదాయ పండిత శైలి"),
     TeluguFontOption("ntr", "NTR", "సరళమైన చిన్న శైలి"),
     TeluguFontOption("ramabhadra", "Ramabhadra", "గంభీరమైన బోల్డ్ శైలి"),
@@ -87,7 +87,7 @@ fun resolveTeluguFontFamily(fontId: String): FontFamily = when (fontId) {
     else -> FontFamily.Default
 }
 
-val LocalTeluguFontFamily = staticCompositionLocalOf<FontFamily> { NotoSerifFamily }
+val LocalTeluguFontFamily = staticCompositionLocalOf<FontFamily> { MallannaFamily }
 
 fun buildGranthaluTypography(fontFamily: FontFamily): Typography {
     val base = Typography()

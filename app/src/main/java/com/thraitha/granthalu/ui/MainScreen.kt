@@ -65,6 +65,8 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
@@ -1594,76 +1596,41 @@ private fun StickyAudioBar(
         (shownFrac * state.totalChunks).toInt().coerceIn(0, state.totalChunks - 1)
     } else 0
 
+    var speedMenuOpen by remember { mutableStateOf(false) }
+
     Surface(
         color = accents.playerBg,
-        shape = RoundedCornerShape(18.dp),
-        border = BorderStroke(1.dp, accents.green.copy(alpha = 0.45f)),
-        shadowElevation = 10.dp,
+        shape = RoundedCornerShape(14.dp),
+        border = BorderStroke(1.dp, accents.green.copy(alpha = 0.42f)),
+        shadowElevation = 8.dp,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp, vertical = 6.dp)
+            .padding(horizontal = 8.dp, vertical = 3.dp)
     ) {
-        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
-            if (state.isBookMode && state.totalChunks > 0) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = formatClock(curSec),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Slider(
-                        value = shownFrac,
-                        onValueChange = { f ->
-                            dragging = true
-                            dragFrac = f
-                        },
-                        onValueChangeFinished = {
-                            dragging = false
-                            val target = (dragFrac * state.totalChunks).toInt().coerceIn(0, state.totalChunks - 1)
-                            onSeekChunk(target)
-                        },
-                        colors = SliderDefaults.colors(
-                            thumbColor = accents.green,
-                            activeTrackColor = accents.green,
-                            inactiveTrackColor = accents.border
-                        ),
-                        modifier = Modifier.weight(1f).height(24.dp)
-                    )
-                    Text(
-                        text = formatClock(totalSec),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                Spacer(Modifier.height(4.dp))
-            }
-
-            Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Image(
                     painter = painterResource(id = R.drawable.app_logo),
                     contentDescription = "త్రైత ఆడియో",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
-                        .size(40.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .border(1.dp, accents.gold.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
+                        .size(30.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .border(1.dp, accents.gold.copy(alpha = 0.5f), RoundedCornerShape(8.dp))
                 )
-                Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(7.dp)
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
                     ) {
                         AnimatedEqBars(isPlaying = state.isPlaying, color = accents.green)
                         Text(
                             text = state.bookTitle.ifBlank { "తెలుగు ఆడియో" },
-                            style = MaterialTheme.typography.titleSmall,
+                            fontSize = 13.sp,
+                            lineHeight = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
@@ -1671,21 +1638,175 @@ private fun StickyAudioBar(
                         )
                     }
                     val info = when {
-                        dragging -> "${formatClock(curSec)} • భాగం ${previewChunk + 1} / ${state.totalChunks} కు వెళ్ళండి"
+                        dragging -> "${formatClock(curSec)} • భాగం ${previewChunk + 1}/${state.totalChunks}"
                         state.statusNote.isNotBlank() -> state.statusNote
-                        state.isBookMode -> "భాగం ${state.currentChunkIndex + 1} / ${state.totalChunks} • మొత్తం ${formatDurationTe(totalSec)}"
-                        else -> "AI సమాధానం వినిపిస్తోంది"
+                        state.isBookMode -> "భాగం ${state.currentChunkIndex + 1}/${state.totalChunks} • ${formatDurationTe(totalSec)}"
+                        else -> "సమాధానం వినిపిస్తోంది"
                     }
                     Text(
                         text = info,
-                        style = MaterialTheme.typography.labelSmall,
+                        fontSize = 10.sp,
+                        lineHeight = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = if (state.statusNote.isNotBlank() && !dragging) accents.gold else accents.green,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-                if (state.isBookMode) {
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    if (state.isBookMode) {
+                        IconButton(
+                            onClick = onPrev,
+                            modifier = Modifier
+                                .size(28.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                .border(1.dp, accents.border, CircleShape)
+                        ) {
+                            Icon(
+                                Icons.Filled.SkipPrevious,
+                                contentDescription = "మునుపటి",
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+
+                    IconButton(
+                        onClick = onTogglePause,
+                        modifier = Modifier
+                            .size(34.dp)
+                            .clip(CircleShape)
+                            .background(if (state.isPlaying) accents.green else accents.danger)
+                    ) {
+                        Icon(
+                            if (state.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                            contentDescription = if (state.isPlaying) "పాజ్" else "ప్లే",
+                            tint = if (state.isPlaying) MaterialTheme.colorScheme.onPrimary else Color.White,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+
+                    if (state.isBookMode) {
+                        IconButton(
+                            onClick = onNext,
+                            modifier = Modifier
+                                .size(28.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                .border(1.dp, accents.border, CircleShape)
+                        ) {
+                            Icon(
+                                Icons.Filled.SkipNext,
+                                contentDescription = "తర్వాతి",
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+
+                    IconButton(
+                        onClick = onStop,
+                        modifier = Modifier
+                            .size(28.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .border(1.dp, accents.danger.copy(alpha = 0.45f), CircleShape)
+                    ) {
+                        Icon(
+                            Icons.Filled.Stop,
+                            contentDescription = "ఆపు",
+                            tint = accents.danger,
+                            modifier = Modifier.size(15.dp)
+                        )
+                    }
+                }
+            }
+
+            if (state.isBookMode) {
+                Spacer(Modifier.height(2.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (state.totalChunks > 0) {
+                        Text(
+                            text = formatClock(curSec),
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Slider(
+                            value = shownFrac,
+                            onValueChange = { f ->
+                                dragging = true
+                                dragFrac = f
+                            },
+                            onValueChangeFinished = {
+                                dragging = false
+                                val target = (dragFrac * state.totalChunks).toInt().coerceIn(0, state.totalChunks - 1)
+                                onSeekChunk(target)
+                            },
+                            colors = SliderDefaults.colors(
+                                thumbColor = accents.green,
+                                activeTrackColor = accents.green,
+                                inactiveTrackColor = accents.border
+                            ),
+                            modifier = Modifier.weight(1f).height(20.dp)
+                        )
+                        Text(
+                            text = formatClock(totalSec),
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    } else {
+                        Spacer(Modifier.weight(1f))
+                    }
+
+                    Box {
+                        Surface(
+                            shape = RoundedCornerShape(999.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            border = BorderStroke(1.dp, accents.border),
+                            modifier = Modifier.clickable { speedMenuOpen = true }
+                        ) {
+                            Text(
+                                text = "${state.speechRate}x ▾",
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = accents.green,
+                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                            )
+                        }
+                        DropdownMenu(
+                            expanded = speedMenuOpen,
+                            onDismissRequest = { speedMenuOpen = false }
+                        ) {
+                            listOf(0.85f, 1.0f, 1.25f, 1.5f).forEach { rate ->
+                                val selected = kotlin.math.abs(state.speechRate - rate) < 0.05f
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = if (selected) "✓ ${rate}x" else "${rate}x",
+                                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                                            color = if (selected) accents.green else MaterialTheme.colorScheme.onSurface
+                                        )
+                                    },
+                                    onClick = {
+                                        speedMenuOpen = false
+                                        onRateChange(rate)
+                                    }
+                                )
+                            }
+                        }
+                    }
+
                     Surface(
                         shape = RoundedCornerShape(999.dp),
                         color = if (sleepRemainingSec > 0) accents.goldSoft else MaterialTheme.colorScheme.surfaceVariant,
@@ -1693,123 +1814,19 @@ private fun StickyAudioBar(
                         modifier = Modifier.clickable { onOpenSleep() }
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
                                 Icons.Filled.Bedtime,
                                 contentDescription = "స్లీప్ టైమర్",
                                 tint = if (sleepRemainingSec > 0) accents.gold else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(14.dp)
+                                modifier = Modifier.size(13.dp)
                             )
                             if (sleepRemainingSec > 0) {
                                 Spacer(Modifier.width(3.dp))
                                 Text(formatClock(sleepRemainingSec), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = accents.gold)
                             }
-                        }
-                    }
-                }
-            }
-
-            Spacer(Modifier.height(8.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (state.isBookMode) {
-                    IconButton(
-                        onClick = onPrev,
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .border(1.dp, accents.border, CircleShape)
-                    ) {
-                        Icon(
-                            Icons.Filled.SkipPrevious,
-                            contentDescription = "మునుపటి",
-                            tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                    Spacer(Modifier.width(16.dp))
-                }
-
-                IconButton(
-                    onClick = onTogglePause,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clip(CircleShape)
-                        .background(if (state.isPlaying) accents.green else accents.danger)
-                ) {
-                    Icon(
-                        if (state.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                        contentDescription = if (state.isPlaying) "పాజ్" else "ప్లే",
-                        tint = if (state.isPlaying) MaterialTheme.colorScheme.onPrimary else Color.White,
-                        modifier = Modifier.size(26.dp)
-                    )
-                }
-
-                if (state.isBookMode) {
-                    Spacer(Modifier.width(16.dp))
-                    IconButton(
-                        onClick = onNext,
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .border(1.dp, accents.border, CircleShape)
-                    ) {
-                        Icon(
-                            Icons.Filled.SkipNext,
-                            contentDescription = "తర్వాతి",
-                            tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
-
-                Spacer(Modifier.width(16.dp))
-                IconButton(
-                    onClick = onStop,
-                    modifier = Modifier
-                        .size(38.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .border(1.dp, accents.danger.copy(alpha = 0.45f), CircleShape)
-                ) {
-                    Icon(
-                        Icons.Filled.Stop,
-                        contentDescription = "ఆపు",
-                        tint = accents.danger,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-            }
-
-            if (state.isBookMode) {
-                Spacer(Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)
-                ) {
-                    listOf(0.85f, 1.0f, 1.25f, 1.5f).forEach { rate ->
-                        val active = kotlin.math.abs(state.speechRate - rate) < 0.05f
-                        Surface(
-                            shape = RoundedCornerShape(999.dp),
-                            color = if (active) accents.green else MaterialTheme.colorScheme.surfaceVariant,
-                            border = BorderStroke(1.dp, if (active) accents.green else accents.border),
-                            modifier = Modifier.clickable { onRateChange(rate) }
-                        ) {
-                            Text(
-                                text = "${rate}x",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
                         }
                     }
                 }

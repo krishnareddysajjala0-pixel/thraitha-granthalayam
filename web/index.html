@@ -148,7 +148,7 @@
       </section>
     </main>
 
-    <!-- Moksha Music Style Floating Audio Player -->
+    <!-- Compact Sticky Audio Player -->
     <footer id="audio-bar" class="audio-bar hidden">
       <div id="audio-seek-row" class="audio-seek-row">
         <span id="audio-cur-time" class="seek-time">0:00</span>
@@ -168,32 +168,34 @@
           </div>
         </div>
 
-        <div class="audio-extra-btns">
-          <button id="tanpura-btn" type="button" class="extra-pill" title="ధ్యాన తాన్‌పురా శ్రుతి (ఆఫ్‌లైన్)">🕉 తాన్‌పురా</button>
-          <button id="sleep-timer-btn" type="button" class="extra-pill" title="స్లీప్ టైమర్">🌙 <span id="sleep-badge">టైమర్</span></button>
+        <div class="audio-controls">
+          <button id="audio-prev-btn" type="button" class="ctrl-btn" title="మునుపటి భాగం" aria-label="మునుపటి భాగం">
+            <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+          </button>
+          <button id="audio-toggle-btn" type="button" class="play-circle-btn play-on" title="ప్లే / పాజ్" aria-label="ప్లే లేదా పాజ్">
+            <svg id="audio-toggle-icon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <button id="audio-next-btn" type="button" class="ctrl-btn" title="తర్వాతి భాగం" aria-label="తర్వాతి భాగం">
+            <svg viewBox="0 0 24 24"><path d="m6 18 8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+          <button id="audio-stop-btn" type="button" class="ctrl-btn stop-ctrl" title="ఆపు" aria-label="ఆపు">
+            <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+          </button>
         </div>
 
-        <div class="speed-pills" id="speed-pills">
-          <button type="button" class="speed-pill" data-rate="0.85">0.85x</button>
-          <button type="button" class="speed-pill active" data-rate="1">1.0x</button>
-          <button type="button" class="speed-pill" data-rate="1.25">1.25x</button>
-          <button type="button" class="speed-pill" data-rate="1.5">1.5x</button>
-        </div>
-      </div>
+        <div class="audio-right-tools">
+          <div class="audio-extra-btns">
+            <button id="tanpura-btn" type="button" class="extra-pill" title="ధ్యాన తాన్‌పురా శ్రుతి (ఆఫ్‌లైన్)">🕉 తాన్‌పురా</button>
+            <button id="sleep-timer-btn" type="button" class="extra-pill" title="స్లీప్ టైమర్">🌙 <span id="sleep-badge">టైమర్</span></button>
+          </div>
 
-      <div class="audio-controls">
-        <button id="audio-prev-btn" type="button" class="ctrl-btn" title="మునుపటి భాగం" aria-label="మునుపటి భాగం">
-          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-        </button>
-        <button id="audio-toggle-btn" type="button" class="play-circle-btn play-on" title="ప్లే / పాజ్" aria-label="ప్లే లేదా పాజ్">
-          <svg id="audio-toggle-icon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-        </button>
-        <button id="audio-next-btn" type="button" class="ctrl-btn" title="తర్వాతి భాగం" aria-label="తర్వాతి భాగం">
-          <svg viewBox="0 0 24 24"><path d="m6 18 8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-        </button>
-        <button id="audio-stop-btn" type="button" class="ctrl-btn stop-ctrl" title="ఆపు" aria-label="ఆపు">
-          <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
-        </button>
+          <div class="speed-pills" id="speed-pills">
+            <button type="button" class="speed-pill" data-rate="0.85">0.85x</button>
+            <button type="button" class="speed-pill active" data-rate="1">1.0x</button>
+            <button type="button" class="speed-pill" data-rate="1.25">1.25x</button>
+            <button type="button" class="speed-pill" data-rate="1.5">1.5x</button>
+          </div>
+        </div>
       </div>
     </footer>
 
@@ -226,11 +228,11 @@
       <div class="modal-body">
         <label class="field-label" for="telugu-font-select">అ • తెలుగు ఫాంట్ శైలి (9 ఫాంట్లు — వెంటనే మారుతుంది):</label>
         <select id="telugu-font-select" class="font-select">
-          <option value="noto_serif">Noto Serif Telugu — పుస్తక శైలి (ప్రామాణిక)</option>
+          <option value="mallanna" selected>Mallanna — సన్నని సాహిత్య శైలి (డిఫాల్ట్)</option>
+          <option value="noto_serif">Noto Serif Telugu — పుస్తక శైలి</option>
           <option value="noto_sans">Noto Sans Telugu — ఆధునిక స్పష్టం</option>
           <option value="tiro">Tiro Telugu — ప్రాచీన గ్రంథ శైలి</option>
           <option value="mandali">Mandali — మృదువైన గుండ్రని శైలి</option>
-          <option value="mallanna">Mallanna — సన్నని సాహిత్య శైలి</option>
           <option value="peddana">Peddana — సంప్రదాయ పండిత శైలి</option>
           <option value="ntr">NTR — సరళమైన చిన్న శైలి</option>
           <option value="ramabhadra">Ramabhadra — గంభీరమైన బోల్డ్ శైలి</option>

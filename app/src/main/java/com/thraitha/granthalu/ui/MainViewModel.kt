@@ -163,7 +163,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _readerFontSp = MutableStateFlow(prefs.getInt("reader_font_sp", 18).coerceIn(14, 28))
     val readerFontSp: StateFlow<Int> = _readerFontSp.asStateFlow()
 
-    private val _readerFontId = MutableStateFlow(prefs.getString("reader_font_id", "noto_serif") ?: "noto_serif")
+    private val _readerFontId = MutableStateFlow(prefs.getString("reader_font_id", "mallanna") ?: "mallanna")
     val readerFontId: StateFlow<String> = _readerFontId.asStateFlow()
 
     val playbackState: StateFlow<PlaybackState> = PlaybackBus.state
