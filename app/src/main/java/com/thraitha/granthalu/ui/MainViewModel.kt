@@ -407,7 +407,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_SUBJECT, title)
-            putExtra(Intent.EXTRA_TEXT, "$body\n\n— త్రైత గ్రంథాలయ AI")
+            putExtra(Intent.EXTRA_TEXT, "$body\n\n— త్రైత గ్రంథాలయం")
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         val chooser = Intent.createChooser(send, "షేర్ చేయండి").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

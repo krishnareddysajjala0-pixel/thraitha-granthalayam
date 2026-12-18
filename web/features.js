@@ -330,10 +330,10 @@
 
   // --- Share Helper ---
   async function shareText({ title, text }) {
-    const sharePayload = `${text}\n\n— త్రైత గ్రంథాలయ AI`;
+    const sharePayload = `${text}\n\n— త్రైత గ్రంథాలయం`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: title || "త్రైత గ్రంథాలయ AI", text: sharePayload });
+        await navigator.share({ title: title || "త్రైత గ్రంథాలయం", text: sharePayload });
         return "shared";
       } catch (err) {
         if (err && err.name === "AbortError") return "cancelled";

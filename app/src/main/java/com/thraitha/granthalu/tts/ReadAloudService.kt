@@ -639,7 +639,7 @@ class ReadAloudService : Service(), TextToSpeech.OnInitListener {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("త్రైత గ్రంథాలయ AI ఆడియో")
+            .setContentTitle("త్రైత గ్రంథాలయం ఆడియో")
             .setContentText(title.ifBlank { "తెలుగు పఠనం" })
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
             .setContentIntent(openIntent)

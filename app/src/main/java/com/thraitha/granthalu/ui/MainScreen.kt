@@ -217,7 +217,7 @@ fun MainScreen(
                             ) {
                                 Image(
                                     painter = painterResource(id = R.drawable.app_logo),
-                                    contentDescription = "త్రైత గ్రంథాలయ AI",
+                                    contentDescription = "త్రైత గ్రంథాలయం",
                                     contentScale = ContentScale.Crop,
                                     modifier = Modifier
                                         .size(36.dp)
@@ -226,7 +226,7 @@ fun MainScreen(
                                 )
                                 Column {
                                     Text(
-                                        text = "త్రైత గ్రంథాలయ AI",
+                                        text = "త్రైత గ్రంథాలయం",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.ExtraBold,
                                         maxLines = 1,
@@ -695,7 +695,7 @@ private fun AskTab(
                 ChatBubble(
                     msg = msg,
                     onSpeak = { vm.speakMessage(msg) },
-                    onShare = { vm.shareText("త్రైత గ్రంథాలయ AI", msg.text) },
+                    onShare = { vm.shareText("త్రైత గ్రంథాలయం", msg.text) },
                     onReferenceClick = { vm.openReference(it) }
                 )
             }

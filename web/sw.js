@@ -1,4 +1,4 @@
-const SHELL_CACHE = "thraitha-granthalu-shell-v1";
+const SHELL_CACHE = "thraitha-granthalu-shell-v2";
 const SHELL_ASSETS = [
   "/",
   "/manifest.json",

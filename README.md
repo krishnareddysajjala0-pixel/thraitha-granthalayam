@@ -1,4 +1,4 @@
-# త్రైత గ్రంథాలయ AI (Telugu Reader)
+# త్రైత గ్రంథాలయం (Thraitha Granthalayam)
 
 Standalone Android App, Web App (Cloudflare Workers), and Python FastAPI backend for **99 Telugu Thraitha Siddhantham spiritual books** (`24,029` indexed passages).
 

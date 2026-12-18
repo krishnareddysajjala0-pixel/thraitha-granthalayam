@@ -506,7 +506,7 @@
       shareBtn.className = "share-btn";
       shareBtn.textContent = "📤 షేర్";
       shareBtn.addEventListener("click", async () => {
-        const res = await features()?.shareText({ title: "త్రైత గ్రంథాలయ AI", text });
+        const res = await features()?.shareText({ title: "త్రైత గ్రంథాలయం", text });
         if (res === "copied") showBanner("సమాధానం కాపీ అయింది — WhatsApp లో పేస్ట్ చేయవచ్చు!");
       });
       actions.append(speakBtn, shareBtn);
